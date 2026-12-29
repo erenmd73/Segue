@@ -19,7 +19,7 @@ public class Playlist {
         int count = 1;
         Node iterator = head;  
         while(iterator != null){
-            System.out.println(count + " " + iterator.data);
+            System.out.println(count + ". " + iterator.data);
             count++;
             iterator = iterator.next;
         }    
@@ -28,7 +28,7 @@ public class Playlist {
         int count = size;
         Node iterator = tail;
         while(iterator != null){
-            System.out.println(count + " " + iterator.data);
+            System.out.println(count + ". " + iterator.data);
             count--;
             iterator = iterator.prev;
         } 
