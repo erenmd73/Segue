@@ -18,8 +18,14 @@ public class Song {
     public int getDurationSeconds(){
         return this.durationSeconds;
     }
+    public String getFormattedDuration(){
+        int minutes = durationSeconds / 60;
+        int second = durationSeconds % 60;
+        return String.format("%d:%02d", minutes, second);
+    }
+
     @Override
     public String toString(){
-        return title + "-" + " " + artist + " " + "(" + durationSeconds + " seconds" + ")";
+        return title + " -" + " " + artist + " " + "(" + getFormattedDuration() + ")";
     }
 }
