@@ -61,4 +61,37 @@ public class Playlist {
         }
         return current.data;
     }
+    public Node getNode(int position){
+        if(position < 1 || position > size){
+            return null;
+        }
+        Node iterator = head; 
+        for (int i = 1; i < position; i++){
+            iterator = iterator.next; 
+        }
+        return iterator;
+    }
+    public boolean removeAt(int position){
+        Node target = getNode(position);
+            if(target == null)
+                return false;
+            if(target == current){
+                playNext();
+            }
+            if(target == head){
+                head = head.next;
+            }else{
+                target.prev.next = target.next;
+            }
+            if(target == tail){
+                tail = tail.prev;
+            }else{
+                target.next.prev = target.prev;
+            }
+            if(head == null){
+                current = null;
+            }
+        size--;
+        return true;
+    }
 }
