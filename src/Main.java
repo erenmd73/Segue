@@ -33,6 +33,26 @@ public class Main {
         playlist.playPrevious();
         System.out.println(playlist.getCurrentSong());
         playlist.playPrevious();
-        System.out.println(playlist.getCurrentSong());   
+        System.out.println(playlist.getCurrentSong());
+        
+        System.out.println("--- remove ---");
+        Playlist test = new Playlist();
+        test.addLast(song);
+        test.addLast(song2);
+        test.addLast(song3);
+
+        System.out.println(test.removeAt(2));     
+        test.printAll();                            
+        test.printReverse();                        
+
+        System.out.println(test.removeAt(1));       
+        test.printAll();                         
+        System.out.println(test.getCurrentSong());  
+
+        System.out.println(test.removeAt(5));      
+
+        System.out.println(test.removeAt(1));       
+        test.printAll();                            
+        System.out.println(test.getCurrentSong());  
     }       
 }
